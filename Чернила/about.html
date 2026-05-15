@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас — Чернила</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #E8E6E1;
+            color: #2D2D2D;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+            background: #E8E6E1;
+            border-bottom: 1px solid #D5D2CD;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header__logo { font-size: 16px; font-weight: 700; color: #2D2D2D; text-decoration: none; }
+        .header__nav { display: flex; gap: 20px; list-style: none; }
+        .header__nav-link { font-size: 12px; color: #6B6B6B; text-decoration: none; transition: color 0.2s; }
+        .header__nav-link:hover, .header__nav-link--active { color: #2D2D2D; font-weight: 600; }
+        .header__theme { width: 24px; height: 24px; border-radius: 50%; background: #D5D2CD; border: none; cursor: pointer; }
+        .header__burger { display: none; flex-direction: column; gap: 4px; cursor: pointer; background: none; border: none; padding: 4px; }
+        .header__burger-line { width: 20px; height: 2px; background: #2D2D2D; border-radius: 2px; }
+
+        .about {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 32px;
+        }
+        .about__title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        .about__image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .about__text {
+            font-size: 15px;
+            color: #6B6B6B;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .about__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 32px;
+        }
+        .about__card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .about__card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .about__card-text {
+            padding: 16px;
+            font-size: 13px;
+            color: #6B6B6B;
+            line-height: 1.6;
+        }
+
+        .about__values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 32px;
+        }
+        .about__value {
+            text-align: center;
+            padding: 24px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .about__value-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        .about__value-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .about__value-text {
+            font-size: 12px;
+            color: #6B6B6B;
+        }
+
+        .footer {
+            background: #4A4A4A;
+            color: #CCCCCC;
+            padding: 24px 32px;
+            margin-top: auto;
+        }
+        .footer__inner { max-width: 800px; margin: 0 auto; }
+        .footer__logo { font-size: 16px; font-weight: 700; color: #FFFFFF; margin-bottom: 16px; }
+        .footer__social { display: flex; gap: 12px; margin-bottom: 16px; }
+        .footer__social-dot { width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; cursor: pointer; }
+        .footer__policy { font-size: 11px; margin-bottom: 4px; }
+        .footer__copyright { font-size: 11px; }
+
+        @media (max-width: 768px) {
+            .header__nav { display: none; }
+            .header__burger { display: flex; }
+            .header__nav--open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: #E8E6E1; padding: 16px 32px;
+                border-bottom: 1px solid #D5D2CD; gap: 12px;
+            }
+            .about__grid { grid-template-columns: 1fr; }
+            .about__values { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="header__logo">Чернила</a>
+        <button class="header__burger" onclick="document.querySelector('.header__nav').classList.toggle('header__nav--open')">
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+        </button>
+        <ul class="header__nav">
+            <li><a href="index.html" class="header__nav-link">Главная</a></li>
+            <li><a href="katalog.html" class="header__nav-link">Каталог</a></li>
+            <li><a href="about.html" class="header__nav-link header__nav-link--active">О нас</a></li>
+             <li><a href="articles.html" class="header__nav-link">Блог</a></li>
+            <li><a href="shop.html" class="header__nav-link">Магазины</a></li>
+        </ul>
+        <button class="header__theme" title="Сменить тему"></button>
+    </header>
+
+    <div class="about">
+        <h1 class="about__title">О нас</h1>
+        <img src="images/post.jpeg" alt="О нас" class="about__image">
+        <p class="about__text">Наша компания создана, чтобы удивлять и вдохновлять. Каждый клиент, каждый читатель и сотрудник — это часть огромной книги, которую мы пишем вместе.</p>
+        <p class="about__text">Наша задача — передать этому хобби, как чтению, новый смысл и новое осмысление.</p>
+        <p class="about__text">Чтобы каждый мог открыть свой удивительный внутренний мир и поделиться им со всеми.</p>
+
+        <div class="about__grid">
+            <div class="about__card">
+                <img src="images/inter.jpeg" alt="Интерьер" class="about__card-image">
+                <div class="about__card-text">Наши магазины — это уютные пространства, где каждый найдёт книгу по душе. Мы тщательно подбираем ассортимент, чтобы удовлетворить вкусы самых разных читателей.</div>
+            </div>
+            <div class="about__card">
+                <img src="images/reader.jpeg" alt="Читатели" class="about__card-image">
+                <div class="about__card-text">Мы верим, что чтение — это не просто хобби, а способ познания мира. Наши сотрудники всегда готовы помочь с выбором и поделиться рекомендациями.</div>
+            </div>
+        </div>
+
+        <div class="about__values">
+            <div class="about__value">
+                <div class="about__value-icon">📖</div>
+                <div class="about__value-title">Более 10 000 книг</div>
+                <div class="about__value-text">Широкий ассортимент литературы всех жанров</div>
+            </div>
+            <div class="about__value">
+                <div class="about__value-icon"></div>
+                <div class="about__value-title">5 магазинов</div>
+                <div class="about__value-text">В Москве, Санкт-Петербурге и других городах</div>
+            </div>
+            <div class="about__value">
+                <div class="about__value-icon">❤️</div>
+                <div class="about__value-title">50 000+ читателей</div>
+                <div class="about__value-text">Доверяют нам свой выбор книг</div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__logo">Чернила</div>
+            <div class="footer__social">
+                <div class="footer__social-dot"></div>
+                <div class="footer__social-dot"></div>
+                <div class="footer__social-dot"></div>
+            </div>
+            <div class="footer__policy">Политика конфиденциальности</div>
+            <div class="footer__copyright">2026 ©Чернила. Все права защищены.</div>
+        </div>
+    </footer>
+
+</body>
+</html>
