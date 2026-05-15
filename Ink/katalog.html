@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — Чернила</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #E8E6E1;
+            color: #2D2D2D;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+            background: #E8E6E1;
+            border-bottom: 1px solid #D5D2CD;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header__logo {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2D2D2D;
+            text-decoration: none;
+        }
+        .header__nav {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+        .header__nav-link {
+            font-size: 12px;
+            color: #6B6B6B;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .header__nav-link:hover,
+        .header__nav-link--active {
+            color: #2D2D2D;
+            font-weight: 600;
+        }
+        .header__theme {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #D5D2CD;
+            border: none;
+            cursor: pointer;
+        }
+        .header__burger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .header__burger-line {
+            width: 20px;
+            height: 2px;
+            background: #2D2D2D;
+            border-radius: 2px;
+        }
+
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            text-align: center;
+            padding: 40px 24px 24px;
+        }
+        .page-header__title {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* ===== SEARCH ===== */
+        .search {
+            display: flex;
+            gap: 12px;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto 24px;
+            padding: 0 24px;
+        }
+        .search__input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #D5D2CD;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #FFFFFF;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search__input:focus {
+            border-color: #2D2D2D;
+        }
+        .search__input::placeholder {
+            color: #999;
+        }
+        .search__btn {
+            padding: 12px 24px;
+            background: #2D2D2D;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search__btn:hover {
+            background: #444;
+        }
+        .search__results {
+            display: none;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto 24px;
+            padding: 0 24px;
+        }
+        .search__results--visible {
+            display: block;
+        }
+        .search__result-item {
+            background: #FFFFFF;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search__result-item:hover {
+            background: #F5F4F0;
+        }
+        .search__result-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .search__result-author {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* ===== FILTERS ===== */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto 24px;
+            padding: 0 24px;
+            align-items: center;
+        }
+        .filter-tab {
+            padding: 8px 16px;
+            border: 1px solid #D5D2CD;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            background: #FFFFFF;
+            color: #6B6B6B;
+            transition: all 0.2s;
+        }
+        .filter-tab:hover,
+        .filter-tab--active {
+            background: #2D2D2D;
+            color: #FFFFFF;
+            border-color: #2D2D2D;
+        }
+
+        /* ===== DROPDOWN ===== */
+        .dropdown {
+            position: relative;
+        }
+        .dropdown__toggle {
+            padding: 8px 16px;
+            border: 1px solid #D5D2CD;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            background: #FFFFFF;
+            color: #6B6B6B;
+            transition: all 0.2s;
+        }
+        .dropdown__toggle:hover {
+            border-color: #2D2D2D;
+        }
+        .dropdown__menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: #FFFFFF;
+            border: 1px solid #D5D2CD;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            z-index: 10;
+            min-width: 150px;
+        }
+        .dropdown__menu--visible {
+            display: block;
+        }
+        .dropdown__item {
+            padding: 10px 16px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .dropdown__item:hover {
+            background: #F5F4F0;
+        }
+
+        /* ===== SECTION ===== */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto 16px;
+            padding: 0 24px;
+        }
+
+        /* ===== BOOK GRID ===== */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto 40px;
+            padding: 0 24px;
+        }
+        .book-card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .book-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        .book-card__image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .book-card__info {
+            padding: 12px;
+        }
+        .book-card__title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 2px;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .book-card__author {
+            font-size: 10px;
+            color: #888;
+            margin-bottom: 6px;
+        }
+        .book-card__price {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .book-card__btn {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            background: #E8E6E1;
+            border: none;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #2D2D2D;
+        }
+        .book-card__btn:hover {
+            background: #2D2D2D;
+            color: #FFFFFF;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #4A4A4A;
+            color: #CCCCCC;
+            padding: 24px 32px;
+            margin-top: auto;
+        }
+        .footer__inner {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .footer__logo {
+            font-size: 16px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 16px;
+        }
+        .footer__social {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .footer__social-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            cursor: pointer;
+        }
+        .footer__policy {
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+        .footer__copyright {
+            font-size: 11px;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #2D2D2D;
+            color: #FFFFFF;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            z-index: 3000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        .toast--visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header__nav { display: none; }
+            .header__burger { display: flex; }
+            .header__nav--open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #E8E6E1;
+                padding: 16px 32px;
+                border-bottom: 1px solid #D5D2CD;
+                gap: 12px;
+            }
+            .book-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="header__logo">Чернила</a>
+        <button class="header__burger" onclick="document.querySelector('.header__nav').classList.toggle('header__nav--open')">
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+        </button>
+        <ul class="header__nav">
+            <li><a href="index.html" class="header__nav-link">Главная</a></li>
+            <li><a href="katalog.html" class="header__nav-link header__nav-link--active">Каталог</a></li>
+            <li><a href="about.html" class="header__nav-link">О нас</a></li>
+             <li><a href="articles.html" class="header__nav-link">Блог</a></li>
+            <li><a href="shop.html" class="header__nav-link">Магазины</a></li>
+        </ul>
+        <button class="header__theme" title="Сменить тему"></button>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <h1 class="page-header__title">Каталог</h1>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search">
+        <input type="text" class="search__input" id="catalogSearch" placeholder="Что ищете?" oninput="searchBooks(this.value)">
+        <button class="search__btn" onclick="performSearch()">Найти</button>
+    </div>
+    <div class="search__results" id="searchResults"></div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <button class="filter-tab filter-tab--active" onclick="filterBooks('all', this)">Все</button>
+        <button class="filter-tab" onclick="filterBooks('new', this)">Новинки</button>
+        <button class="filter-tab" onclick="filterBooks('popular', this)">Популярное</button>
+        <button class="filter-tab" onclick="filterBooks('fiction', this)">Художественная</button>
+        <button class="filter-tab" onclick="filterBooks('children', this)">Детские</button>
+        <div class="dropdown">
+            <button class="dropdown__toggle" onclick="toggleDropdown('genreDropdown')">Жанры ▾</button>
+            <div class="dropdown__menu" id="genreDropdown">
+                <div class="dropdown__item" onclick="filterBooks('fantasy', this)">Фантастика</div>
+                <div class="dropdown__item" onclick="filterBooks('detective', this)">Детективы</div>
+                <div class="dropdown__item" onclick="filterBooks('classic', this)">Классика</div>
+                <div class="dropdown__item" onclick="filterBooks('psychology', this)">Психология</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPULAR -->
+    <h2 class="section-title">Популярное</h2>
+    <div class="book-grid" id="popularBooks">
+        <a href="books.html?id=0" class="book-card" data-category="new popular fiction">
+            <img src="images/Если все кошки в мире исчезнут.jpeg" alt="Книга" class="book-card__image">
+            <div class="book-card__info">
+                <div class="book-card__title">Если все кошки в мире исчезнут</div>
+                <div class="book-card__author">Гэнки Кавамура</div>
+                <div class="book-card__price">349 ₽</div>
+                <button class="book-card__btn" onclick="event.preventDefault(); event.stopPropagation(); addToCart()">В корзину</button>
+            </div>
+        </a>
+        <a href="books.html?id=1" class="book-card" data-category="new fiction">
+            <img src="images/Белые ночи.jpeg" alt="Книга" class="book-card__image">
+            <div class="book-card__info">
+                <div class="book-card__title">Белые ночи</div>
+                <div class="book-card__author">Ф.М Достоевский</div>
+                <div class="book-card__price">389 ₽</div>
+                <button class="book-card__btn" onclick="event.preventDefault(); event.stopPropagation(); addToCart()">В корзину</button>
+            </div>
+        </a>
+        <a href="books.html?id=2" class="book-card" data-category="popular fiction">
+            <img src="images/Портрет Дориана Грея.jpeg" alt="Книга" class="book-card__image">
+            <div class="book-card__info">
+                <div class="book-card__title">Портрет Дориана Грея</div>
+                <div class="book-card__author">Оскар Уайльд</div>
+                <div class="book-card__price">549 ₽</div>
+                <button class="book-card__btn" onclick="event.preventDefault(); event.stopPropagation(); addToCart()">В корзину</button>
+            </div>
+        </a>
+        <a href="books.html?id=3" class="book-card" data-category="new detective">
+            <img src="images/Алиса в стране чудес.jpeg" alt="Книга" class="book-card__image">
+            <div class="book-card__info">
+                <div class="book-card__title">Алиса в стране чудес</div>
+                <div class="book-card__author">Льюис Кэрролл</div>
+                <div class="book-card__price">299 ₽</div>
+                <button class="book-card__btn" onclick="event.preventDefault(); event.stopPropagation(); addToCart()">В корзину</button>
+            </div>
+        </a>
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <h2 class="section-title">Рекомендации</h2>
+    <div class="book-grid" id="recommendedBooks">
+        <a href="books.html?id=4" class="book-card" data-category="fiction fantasy">
+            <img src="images/Мастер и маргарита.jpeg" alt="Книга" class="book-card__image">
+            <div class="book-card__info">
+                <div class="book-card__title">Мастер и Маргарита</div>
+                <div class="book-card__author">М.А Булгаков</div>
+                <div class="book-card__price">300 ₽</div>
+                <button class="book-card__btn" onclick="event.preventDefault(); event.stopPropagation(); addToCart()">В корзину</button>
+            </div>
+        </a>
+        <a href="books.html?id=5" class="book-card" data-category="popular classic">
+            <img src="images/Чудесные травы.jpeg" alt="Книга" class="book-card__image">
+            <div class="book-card__info">
+                <div class="book-card__title">Чудесные травы</div>
+                <div class="book-card__author">Барбара Космовская</div>
+                <div class="book-card__price">499 ₽</div>
+                <button class="book-card__btn" onclick="event.preventDefault(); event.stopPropagation(); addToCart()">В корзину</button>
+            </div>
+        </a>
+        <a href="books.html?id=6" class="book-card" data-category="psychology">
+            <img src="images/Магазинчик бесценных вещей.jpeg" alt="Книга" class="book-card__image">
+            <div class="book-card__info">
+                <div class="book-card__title">Магазинчик бесценных вещей</div>
+                <div class="book-card__author">Лоренца Джентиле</div>
+                <div class="book-card__price">349 ₽</div>
+                <button class="book-card__btn" onclick="event.preventDefault(); event.stopPropagation(); addToCart()">В корзину</button>
+            </div>
+        </a>
+        <a href="books.html?id=7" class="book-card" data-category="children">
+            <img src="images/Книжный домик в Тоскане.jpeg" alt="Книга" class="book-card__image">
+            <div class="book-card__info">
+                <div class="book-card__title">Книжный домик в Тоскане</div>
+                <div class="book-card__author">Альба Донати</div>
+                <div class="book-card__price">500 ₽</div>
+                <button class="book-card__btn" onclick="event.preventDefault(); event.stopPropagation(); addToCart()">В корзину</button>
+            </div>
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__logo">Чернила</div>
+            <div class="footer__social">
+                <div class="footer__social-dot"></div>
+                <div class="footer__social-dot"></div>
+                <div class="footer__social-dot"></div>
+            </div>
+            <div class="footer__policy">Политика конфиденциальности</div>
+            <div class="footer__copyright">2026 ©Чернила. Все права защищены.</div>
+        </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const booksData = [
+            { title: 'Если все кошки в мире исчезнут', author: 'Гэнки Кавамура', genre: 'Философия' },
+            { title: 'Белые ночи', author: 'Ф.М Достоевский', genre: 'Драма' },
+            { title: 'Алиса в стране чудес', author: 'Льюис Кэрролл', genre: 'Мистика' },
+            { title: 'Портрет Дориана Грея', author: 'Оскар Уайльд', genre: 'Драма' },
+            { title: 'Мастер и Маргарита', author: 'М.А Булгаков', genre: 'Мистика' },
+            { title: 'Чудесные травы', author: 'Барбара Космовская', genre: 'Роман' },
+            { title: 'Магазинчик бесценных вещей', author: 'Лоренца Джентиле', genre: 'Роман' },
+            { title: 'Книжный домик в Тоскане', author: 'Альба Донати', genre: 'Роман' },
+            { title: 'Преступление и наказание', author: 'Ф.М. Достоевский', genre: 'Классика' },
+            { title: 'New Arrivals Collection', author: 'Разные авторы', genre: 'Сборник' }
+        ];
+
+        function searchBooks(query) {
+            const results = document.getElementById('searchResults');
+            if (query.length < 2) {
+                results.classList.remove('search__results--visible');
+                results.innerHTML = '';
+                return;
+            }
+            const filtered = booksData.filter(b =>
+                b.title.toLowerCase().includes(query.toLowerCase()) ||
+                b.author.toLowerCase().includes(query.toLowerCase())
+            );
+            if (filtered.length > 0) {
+                results.innerHTML = filtered.map(b =>
+                    `<div class="search__result-item" onclick="window.location.href='books.html'"><div class="search__result-title">${b.title}</div><div class="search__result-author">${b.author} — ${b.genre}</div></div>`
+                ).join('');
+                results.classList.add('search__results--visible');
+            } else {
+                results.innerHTML = '<div class="search__result-item" style="color:#888;">Ничего не найдено</div>';
+                results.classList.add('search__results--visible');
+            }
+        }
+
+        function performSearch() {
+            searchBooks(document.getElementById('catalogSearch').value);
+        }
+
+        function filterBooks(category, element) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('filter-tab--active'));
+            if (element && element.classList.contains('filter-tab')) element.classList.add('filter-tab--active');
+
+            const allCards = document.querySelectorAll('.book-card');
+            if (category === 'all') {
+                allCards.forEach(card => card.style.display = '');
+            } else {
+                allCards.forEach(card => {
+                    const cats = card.getAttribute('data-category') || '';
+                    card.style.display = cats.includes(category) ? '' : 'none';
+                });
+            }
+            document.querySelectorAll('.dropdown__menu').forEach(m => m.classList.remove('dropdown__menu--visible'));
+        }
+
+        function toggleDropdown(id) {
+            document.getElementById(id).classList.toggle('dropdown__menu--visible');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown__menu').forEach(m => m.classList.remove('dropdown__menu--visible'));
+            }
+        });
+
+        function addToCart() {
+            const toast = document.getElementById('toast');
+            toast.textContent = 'Товар добавлен в корзину';
+            toast.classList.add('toast--visible');
+            setTimeout(() => toast.classList.remove('toast--visible'), 2500);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чернила — Книжный магазин</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #E8E6E1;
+            color: #2D2D2D;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+            background: #E8E6E1;
+            border-bottom: 1px solid #D5D2CD;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header__logo {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2D2D2D;
+            text-decoration: none;
+        }
+        .header__nav {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+        .header__nav-link {
+            font-size: 12px;
+            color: #6B6B6B;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .header__nav-link:hover,
+        .header__nav-link--active {
+            color: #2D2D2D;
+            font-weight: 600;
+        }
+        .header__theme {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #D5D2CD;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ===== BURGER ===== */
+        .header__burger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .header__burger-line {
+            width: 20px;
+            height: 2px;
+            background: #2D2D2D;
+            border-radius: 2px;
+        }
+
+        /* ===== MAIN ===== */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 24px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+        }
+        .hero__image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+        .hero__title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .hero__subtitle {
+            font-size: 14px;
+            color: #6B6B6B;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 700px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        .feature-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .feature-card__icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .feature-card__title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .feature-card__text {
+            font-size: 11px;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: left;
+            max-width: 700px;
+            width: 100%;
+        }
+        .section-subtitle {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 24px;
+            text-align: left;
+            max-width: 700px;
+            width: 100%;
+        }
+		 .section__image {
+            height: 100%;
+            width: 300px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+
+
+        /* ===== FAQ ===== */
+        .faq {
+            max-width: 700px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        .faq__item {
+            background: #FFFFFF;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+        .faq__question {
+            padding: 16px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .faq__question:hover {
+            background: #F5F4F0;
+        }
+        .faq__arrow {
+            font-size: 10px;
+            transition: transform 0.3s;
+            color: #888;
+        }
+        .faq__item--open .faq__arrow {
+            transform: rotate(180deg);
+        }
+        .faq__answer {
+            display: none;
+            padding: 0 20px 16px;
+            font-size: 13px;
+            color: #6B6B6B;
+            line-height: 1.6;
+        }
+        .faq__item--open .faq__answer {
+            display: block;
+        }
+
+        /* ===== SOCIAL ===== */
+        .social {
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+        .social__title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .social__text {
+            font-size: 13px;
+            color: #6B6B6B;
+            margin-bottom: 16px;
+        }
+        .social__links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        .social__link {
+            padding: 10px 24px;
+            background: #FFFFFF;
+            border-radius: 24px;
+            font-size: 12px;
+            text-decoration: none;
+            color: #2D2D2D;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: background 0.2s, color 0.2s;
+        }
+        .social__link:hover {
+            background: #2D2D2D;
+            color: #FFFFFF;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #4A4A4A;
+            color: #CCCCCC;
+            padding: 24px 32px;
+        }
+        .footer__inner {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .footer__logo {
+            font-size: 16px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 16px;
+        }
+        .footer__social {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .footer__social-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .footer__social-dot:hover {
+            opacity: 0.8;
+        }
+        .footer__policy {
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+        .footer__copyright {
+            font-size: 11px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header__nav { display: none; }
+            .header__burger { display: flex; }
+            .header__nav--open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #E8E6E1;
+                padding: 16px 32px;
+                border-bottom: 1px solid #D5D2CD;
+                gap: 12px;
+            }
+            .features { grid-template-columns: 1fr; }
+            .book-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero__image { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="header__logo">Чернила</a>
+        <button class="header__burger" onclick="document.querySelector('.header__nav').classList.toggle('header__nav--open')">
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+            <span class="header__burger-line"></span>
+        </button>
+        <ul class="header__nav">
+            <li><a href="index.html" class="header__nav-link header__nav-link--active">Главная</a></li>
+            <li><a href="katalog.html" class="header__nav-link">Каталог</a></li>
+            <li><a href="about.html" class="header__nav-link">О нас</a></li>
+            <li><a href="articles.html" class="header__nav-link">Блог</a></li>
+            <li><a href="shop.html" class="header__nav-link">Магазины</a></li>
+        </ul>
+        <button class="header__theme" onclick="document.body.style.background = document.body.style.background === 'rgb(45, 45, 45)' ? '#E8E6E1' : '#2D2D2D'" title="Сменить тему"></button>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- HERO -->
+        <section class="hero">
+            <img src="images/books.jpeg" alt="Книги" class="hero__image">
+            <h1 class="hero__title">Книги — новый мир</h1>
+            <p class="hero__subtitle">Откройте для себя удивительный мир литературы с магазином «Чернила». У нас вы найдёте книги на любой вкус — от классики до современных бестселлеров.</p>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-card__icon">📚</div>
+                <div class="feature-card__title">Более 10 000 книг</div>
+                <div class="feature-card__text">Широкий ассортимент литературы на любой вкус</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card__icon">🚚</div>
+                <div class="feature-card__title">Быстрая доставка</div>
+                <div class="feature-card__text">Доставим ваш заказ в течение 1-3 дней</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card__icon">💬</div>
+                <div class="feature-card__title">Книжные клубы</div>
+                <div class="feature-card__text">Присоединяйтесь к нашему сообществу читателей</div>
+            </div>
+        </section>
+
+        <h2 class="section-title">Чтение — не просто хобби</h2>
+        <p class="section-subtitle">Поэтому мы с ответсвенностью и заботой относимся к нашим клиентам</p>
+		  <img src="images/love.jpeg" alt="Любовь" class="section__image">
+		
+
+        <!-- FAQ -->
+        <section class="faq">
+            <h2 class="section-title">Частые вопросы</h2>
+            <div class="faq__item" onclick="this.classList.toggle('faq__item--open')">
+                <div class="faq__question">
+                    <span>Как оформить заказ?</span>
+                    <span class="faq__arrow">▼</span>
+                </div>
+                <div class="faq__answer">Для оформления заказа выберите нужную книгу, нажмите «В корзину» и перейдите к оформлению. Вы можете оплатить заказ онлайн или при получении.</div>
+            </div>
+            <div class="faq__item" onclick="this.classList.toggle('faq__item--open')">
+                <div class="faq__question">
+                    <span>Какие способы доставки доступны?</span>
+                    <span class="faq__arrow">▼</span>
+                </div>
+                <div class="faq__answer">Мы предлагаем доставку курьером по Москве и Санкт-Петербургу, а также отправку почтой и транспортными компаниями по всей России.</div>
+            </div>
+            <div class="faq__item" onclick="this.classList.toggle('faq__item--open')">
+                <div class="faq__question">
+                    <span>Можно ли вернуть книгу?</span>
+                    <span class="faq__arrow">▼</span>
+                </div>
+                <div class="faq__answer">Да, вы можете вернуть книгу в течение 14 дней с момента покупки, если она не была в использовании и сохранён товарный вид.</div>
+            </div>
+        </section>
+
+        <!-- SOCIAL -->
+        <section class="social">
+            <h2 class="social__title">Присоединяйтесь к нам</h2>
+            <p class="social__text">Следите за нашими новинками, акциями и мероприятиями в социальных сетях.</p>
+            <div class="social__links">
+                <a href="#" class="social__link">Telegram</a>
+                <a href="#" class="social__link">ВКонтакте</a>
+                <a href="#" class="social__link">YouTube</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__logo">Чернила</div>
+            <div class="footer__social">
+                <div class="footer__social-dot"></div>
+                <div class="footer__social-dot"></div>
+                <div class="footer__social-dot"></div>
+            </div>
+            <div class="footer__policy">Политика конфиденциальности</div>
+            <div class="footer__copyright">2026 ©Чернила. Все права защищены.</div>
+        </div>
+    </footer>
+
+</body>
+</html>
